@@ -152,7 +152,7 @@ function App() {
                 <PhotoPlaceholder
                   label="Retrato de Flávio"
                   detail="Fotografia principal"
-                  image="/flavio-altec-main.png"
+                  image="/flavio-altec-personal.png"
                   className="hero-photo"
                 />
               </div>
@@ -178,7 +178,7 @@ function App() {
               <PhotoPlaceholder
                 label="Retrato pessoal"
                 detail="Fotografia real e contemporânea de Flávio"
-                image="/flavio-altec-personal.png"
+                image="/flavio-altec-main.png"
                 className="portrait-photo"
               />
               <div className="photo-caption"><span>01</span> O homem por trás da trajetória</div>
