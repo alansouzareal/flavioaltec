@@ -363,6 +363,16 @@ h1 em, h2 em { font-family: 'Playfair Display', serif; font-weight: 600; color: 
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .caltec-card strong { font-size: 18px; }
 .caltec-card span { font-size: 8px; margin-top: 5px; }
+.caltec-details.section { background: var(--paper); }
+.caltec-details-intro { max-width: 1280px; display: grid; grid-template-columns: .95fr 1.05fr; align-items: end; gap: 72px; margin: 0 auto 48px; }
+.caltec-details-intro h2 { max-width: 600px; margin: 18px 0 0; font-size: clamp(38px, 4.2vw, 58px); line-height: 1.08; letter-spacing: -3px; }
+.caltec-details-copy { max-width: 620px; }
+.caltec-details-copy p { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.caltec-details-copy p:last-child { margin-bottom: 0; }
+.caltec-details-gallery { max-width: 1280px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0 auto; }
+.caltec-details-gallery figure { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--line); background: white; }
+.caltec-details-gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.caltec-details-gallery figcaption { padding: 14px 16px; color: var(--muted); font-size: 11px; line-height: 1.6; }
 
 .sport { background: #F7F9F8; }
 .sport-heading { text-align: center; max-width: 760px; margin: auto; }
@@ -576,6 +586,8 @@ footer nav { display: flex; justify-content: center; gap: 18px; font-size: 10px;
   .timeline { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
   .caltec-inner { grid-template-columns: 1fr; gap: 50px; }
   .caltec-visual { height: 420px; }
+  .caltec-details-intro { grid-template-columns: 1fr; gap: 24px; }
+  .caltec-details-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sport-grid { height: 520px; grid-template-columns: 55% 45%; }
   .social-heading { align-items: flex-start; flex-direction: column; gap: 24px; }
   .social-card { height: auto; grid-template-columns: 1fr; }
@@ -620,6 +632,8 @@ footer nav { display: flex; justify-content: center; gap: 18px; font-size: 10px;
   .caltec-facts div { min-height: 60px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.12); }
   .caltec-facts div:last-child { border-bottom: 0; }
   .caltec-visual { height: 360px; }
+  .caltec-details-intro h2 { font-size: 38px; letter-spacing: -1.8px; }
+  .caltec-details-gallery { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .caltec-photo-secondary { bottom: 20px; height: 140px; }
   .caltec-card { right: auto; left: 10px; width: 120px; height: 120px; }
   .sport-grid { height: auto; grid-template-columns: 1fr; }

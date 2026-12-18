@@ -99,6 +99,14 @@ const athletePhotos = [
   { src: '/acao-atleta-artes-marciais.png', alt: 'Atletas durante competição de artes marciais' },
 ]
 
+const caltecPhotos = [
+  { src: '/caltec-equipe-industrial-1.png', alt: 'Equipe reunida para orientações em ambiente industrial', caption: 'Reunião de equipe em uma área industrial.' },
+  { src: '/caltec-operacao-guindaste.png', alt: 'Profissionais acompanham uma operação com guindaste industrial', caption: 'Acompanhamento de equipamento durante uma operação.' },
+  { src: '/caltec-equipe-industrial-2.png', alt: 'Equipe Caltec reunida em área industrial', caption: 'Colaboração entre profissionais em campo.' },
+  { src: '/caltec-orientacao-equipe-1.png', alt: 'Profissional orienta equipe durante atividade industrial', caption: 'Orientações à equipe no local do serviço.' },
+  { src: '/caltec-orientacao-equipe-2.png', alt: 'Equipe acompanha orientações em ambiente industrial', caption: 'Compartilhamento de informações durante as atividades.' },
+]
+
 type SocialActionPageData = {
   path: string
   category: string
@@ -342,14 +350,14 @@ function HomePage() {
               <p className="eyebrow light"><span /> A CALTEC</p>
               <h2>Empreender é transformar <em>desafios em soluções.</em></h2>
               <p>
-                A Caltec nasceu da atuação de Flávio no setor industrial e especializou-se em manutenção industrial. A história da empresa pode ser apresentada aqui com fatos reais, evolução, valores e visão de negócio.
+                A Caltec é uma empresa especializada em manutenção industrial. Suas equipes atuam em ambientes industriais, acompanhando serviços e operações diretamente em campo.
               </p>
               <div className="caltec-facts">
                 <div><strong>01</strong><span>Visão empreendedora</span></div>
                 <div><strong>02</strong><span>Manutenção industrial</span></div>
                 <div><strong>03</strong><span>Qualidade e responsabilidade</span></div>
               </div>
-              <a className="outline-button" href="#contato">
+              <a className="outline-button" href="#caltec-detalhes">
                 Conheça a Caltec
                 <ArrowRight size={17} />
               </a>
@@ -370,6 +378,31 @@ function HomePage() {
                 <span>Manutenção industrial</span>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="caltec-detalhes" className="caltec-details section">
+          <div className="caltec-details-intro">
+            <div>
+              <p className="eyebrow dark"><span /> CONHEÇA A CALTEC</p>
+              <h2>Manutenção industrial, com atuação em campo.</h2>
+            </div>
+            <div className="caltec-details-copy">
+              <p>
+                A Caltec é uma empresa especializada em manutenção industrial. Com equipes em campo, acompanha serviços e operações em ambientes industriais, contribuindo para a conservação dos equipamentos e a continuidade das atividades.
+              </p>
+              <p>
+                As fotos mostram esse trabalho em equipe: orientações no local, colaboração entre profissionais e acompanhamento de equipamentos.
+              </p>
+            </div>
+          </div>
+          <div className="caltec-details-gallery">
+            {caltecPhotos.map((photo) => (
+              <figure key={photo.src}>
+                <img src={photo.src} alt={photo.alt} loading="lazy" />
+                <figcaption>{photo.caption}</figcaption>
+              </figure>
+            ))}
           </div>
         </section>
 
