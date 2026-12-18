@@ -114,7 +114,10 @@ const socialActionPages: SocialActionPageData[] = [
     category: 'Cultura e fé',
     title: 'Show da Bruna Karla',
     description: 'Show evangélico com a cantora Bruna Karla.',
-    images: [{ src: '/show-bruna-karla.png', alt: 'Público acompanha o show da cantora Bruna Karla' }],
+    images: [
+      { src: '/show-bruna-karla.png', alt: 'Público acompanha o show da cantora Bruna Karla' },
+      { src: '/bruna-karla-apresentacao.png', alt: 'Bruna Karla se apresenta durante o show' },
+    ],
     video: '/show-da-bruna-karla.mp4',
   },
   {
