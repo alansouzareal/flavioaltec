@@ -93,6 +93,12 @@ const donationPhotos = [
   { src: '/entrega-cestas-basicas-4.png', alt: 'Equipe reunida durante entrega de cestas básicas' },
 ]
 
+const athletePhotos = [
+  { src: '/atleta-patrocinado-1.png', alt: 'Atleta patrocinado exibindo luva e documento de participação' },
+  { src: '/atleta-patrocinado-2.png', alt: 'Atleta e equipe com cinturão após a luta' },
+  { src: '/acao-atleta-artes-marciais.png', alt: 'Atletas durante competição de artes marciais' },
+]
+
 function App() {
   const [navOpen, setNavOpen] = useState(false)
   const [lightbox, setLightbox] = useState<(typeof gallery)[number] | null>(null)
@@ -305,12 +311,12 @@ function App() {
             </div>
           </div>
           <div className="social-actions">
-            <article className="social-action-card reveal">
-              <PhotoPlaceholder
-                label="Atleta de artes marciais"
-                image="/acao-atleta-artes-marciais.png"
-                className="social-action-photo"
-              />
+            <article className="social-action-card social-athletes reveal">
+              <div className="social-athlete-gallery" role="group" aria-label="Fotos de atletas patrocinados">
+                {athletePhotos.map(({ src, alt }) => (
+                  <img key={src} src={src} alt={alt} loading="lazy" />
+                ))}
+              </div>
               <div className="social-card-copy">
                 <span className="card-label">INCENTIVO AO ESPORTE</span>
                 <h3>Patrocínio de atletas</h3>

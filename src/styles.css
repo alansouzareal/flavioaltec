@@ -395,26 +395,28 @@ h1 em, h2 em { font-family: 'Playfair Display', serif; font-weight: 600; color: 
 .social-card-copy p { color: var(--muted); line-height: 1.75; font-size: 13px; }
 .social-card-copy a { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; font-size: 11px; font-weight: 700; color: var(--blue-dark); }
 .social-photo .photo-grid,
-.social-photo .photo-copy,
-.social-action-photo .photo-grid,
-.social-action-photo .photo-copy { display: none; }
+.social-photo .photo-copy { display: none; }
 .social-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
 .social-action-card { min-height: 250px; display: grid; grid-template-columns: 45% 55%; border: 1px solid var(--line); }
-.social-action-photo { min-height: 250px; height: 100%; border-radius: 0; }
 .social-action-card .social-card-copy { padding: 32px; }
 .social-action-card .social-card-copy h3 { font-size: 22px; }
-.social-donations { display: grid; grid-template-columns: 1fr; grid-template-rows: 250px 1fr; background: #F7F9F8; }
+.social-donations,
+.social-athletes { display: grid; grid-template-columns: 1fr; grid-template-rows: 250px 1fr; background: #F7F9F8; }
 .social-donations .card-label { color: var(--blue-dark); }
-.social-donation-gallery {
+.social-donation-gallery,
+.social-athlete-gallery {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 4px;
   min-height: 250px;
   overflow: hidden;
 }
-.social-donation-gallery img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.social-donations .social-card-copy { padding: 28px 32px; }
+.social-donation-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.social-athlete-gallery { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.social-athlete-gallery img:first-child { grid-row: 1 / 3; }
+.social-donation-gallery img,
+.social-athlete-gallery img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.social-donations .social-card-copy,
+.social-athletes .social-card-copy { padding: 28px 32px; }
 .social-quote { max-width: 900px; margin: 70px auto 0; text-align: center; color: var(--ink);
   font-family: 'Playfair Display', serif; font-size: clamp(28px, 3vw, 42px); line-height: 1.35; }
 
@@ -614,7 +616,9 @@ footer nav { display: flex; justify-content: center; gap: 18px; font-size: 10px;
   .social-card-copy { padding: 38px 24px; }
   .social-photo { height: 300px; }
   .social-action-card { grid-template-columns: 1fr; }
-  .social-action-photo { height: 240px; }
+  .social-athletes { grid-template-rows: 150px 1fr; }
+  .social-athlete-gallery { min-height: 150px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 150px; }
+  .social-athlete-gallery img:first-child { grid-row: auto; }
   .social-action-card .social-card-copy { padding: 28px 24px; }
   .social-quote { font-size: 26px; }
   .values-grid { grid-template-columns: 1fr 1fr; }
