@@ -365,7 +365,7 @@ h1 em, h2 em { font-family: 'Playfair Display', serif; font-weight: 600; color: 
 .caltec-card span { font-size: 8px; margin-top: 5px; }
 .caltec-details.section { background: var(--paper); }
 .caltec-details-intro { max-width: 1280px; display: grid; grid-template-columns: .95fr 1.05fr; align-items: end; gap: 72px; margin: 0 auto 48px; }
-.caltec-details-intro h2 { max-width: 600px; margin: 18px 0 0; font-size: clamp(38px, 4.2vw, 58px); line-height: 1.08; letter-spacing: -3px; }
+.caltec-details-intro h1 { max-width: 600px; margin: 18px 0 0; font-size: clamp(38px, 4.2vw, 58px); line-height: 1.08; letter-spacing: -3px; }
 .caltec-details-copy { max-width: 620px; }
 .caltec-details-copy p { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .caltec-details-copy p:last-child { margin-bottom: 0; }
@@ -632,7 +632,7 @@ footer nav { display: flex; justify-content: center; gap: 18px; font-size: 10px;
   .caltec-facts div { min-height: 60px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.12); }
   .caltec-facts div:last-child { border-bottom: 0; }
   .caltec-visual { height: 360px; }
-  .caltec-details-intro h2 { font-size: 38px; letter-spacing: -1.8px; }
+  .caltec-details-intro h1 { font-size: 38px; letter-spacing: -1.8px; }
   .caltec-details-gallery { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .caltec-photo-secondary { bottom: 20px; height: 140px; }
   .caltec-card { right: auto; left: 10px; width: 120px; height: 120px; }

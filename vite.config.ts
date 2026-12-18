@@ -10,6 +10,7 @@ export default defineConfig({
         show: 'acoes/show-da-bruna-karla.html',
         athletes: 'acoes/patrocinio-de-atletas.html',
         donations: 'acoes/entrega-de-cestas-basicas.html',
+        caltec: 'caltec.html',
       },
     },
   },

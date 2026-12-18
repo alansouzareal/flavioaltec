@@ -238,7 +238,47 @@ function SocialActionPage({ page }: { page: SocialActionPageData }) {
   )
 }
 
+function CaltecPage() {
+  return (
+    <>
+      <SiteHeader homePrefix="/" />
+      <main>
+        <section id="caltec-detalhes" className="caltec-details section">
+          <a className="action-back-link" href="/#caltec"><ArrowRight size={16} /> Voltar para a página inicial</a>
+          <div className="caltec-details-intro">
+            <div>
+              <p className="eyebrow dark"><span /> CONHEÇA A CALTEC</p>
+              <h1>Manutenção industrial, com atuação em campo.</h1>
+            </div>
+            <div className="caltec-details-copy">
+              <p>
+                A Caltec é uma empresa especializada em manutenção industrial. Com equipes em campo, acompanha serviços e operações em ambientes industriais, contribuindo para a conservação dos equipamentos e a continuidade das atividades.
+              </p>
+              <p>
+                As fotos mostram esse trabalho em equipe: orientações no local, colaboração entre profissionais e acompanhamento de equipamentos.
+              </p>
+            </div>
+          </div>
+          <div className="caltec-details-gallery">
+            {caltecPhotos.map((photo) => (
+              <figure key={photo.src}>
+                <img src={photo.src} alt={photo.alt} loading="lazy" />
+                <figcaption>{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      </main>
+      <SiteFooter homePrefix="/" />
+      <a className="whatsapp-float" href="https://wa.me/5582993896128" target="_blank" rel="noreferrer" aria-label="Contato pelo WhatsApp">
+        <MessageCircle />
+      </a>
+    </>
+  )
+}
+
 function App() {
+  if (window.location.pathname === '/caltec.html') return <CaltecPage />
   const page = socialActionPages.find(({ path }) => path === window.location.pathname)
   return page ? <SocialActionPage page={page} /> : <HomePage />
 }
@@ -357,7 +397,7 @@ function HomePage() {
                 <div><strong>02</strong><span>Manutenção industrial</span></div>
                 <div><strong>03</strong><span>Qualidade e responsabilidade</span></div>
               </div>
-              <a className="outline-button" href="#caltec-detalhes">
+              <a className="outline-button" href="/caltec.html">
                 Conheça a Caltec
                 <ArrowRight size={17} />
               </a>
@@ -378,31 +418,6 @@ function HomePage() {
                 <span>Manutenção industrial</span>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section id="caltec-detalhes" className="caltec-details section">
-          <div className="caltec-details-intro">
-            <div>
-              <p className="eyebrow dark"><span /> CONHEÇA A CALTEC</p>
-              <h2>Manutenção industrial, com atuação em campo.</h2>
-            </div>
-            <div className="caltec-details-copy">
-              <p>
-                A Caltec é uma empresa especializada em manutenção industrial. Com equipes em campo, acompanha serviços e operações em ambientes industriais, contribuindo para a conservação dos equipamentos e a continuidade das atividades.
-              </p>
-              <p>
-                As fotos mostram esse trabalho em equipe: orientações no local, colaboração entre profissionais e acompanhamento de equipamentos.
-              </p>
-            </div>
-          </div>
-          <div className="caltec-details-gallery">
-            {caltecPhotos.map((photo) => (
-              <figure key={photo.src}>
-                <img src={photo.src} alt={photo.alt} loading="lazy" />
-                <figcaption>{photo.caption}</figcaption>
-              </figure>
-            ))}
           </div>
         </section>
 
