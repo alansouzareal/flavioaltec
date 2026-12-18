@@ -233,9 +233,9 @@ h1 em, h2 em { font-family: 'Playfair Display', serif; font-weight: 600; color: 
   transition: transform .2s ease, box-shadow .2s ease;
 }
 .primary-button:hover, .outline-button:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(41,171,226,.2); }
-.hero-visual { height: 610px; position: relative; display: flex; align-items: flex-end; justify-content: center; }
+.hero-visual { height: 650px; position: relative; display: flex; align-items: flex-end; justify-content: center; }
 .hero-photo-frame {
-  width: 430px; height: 570px; position: relative;
+  width: 460px; height: 600px; position: relative;
   border-radius: 220px 220px 12px 12px;
   padding: 10px; background: rgba(255,255,255,.72); box-shadow: 0 24px 60px rgba(23,49,59,.12);
   transform: translateX(12px);
@@ -273,7 +273,16 @@ h1 em, h2 em { font-family: 'Playfair Display', serif; font-weight: 600; color: 
 }
 .photo-copy strong { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; }
 .photo-copy small { font-size: 10px; color: #7B9197; }
-.hero-photo { border-radius: 210px 210px 5px 5px; }
+.hero-photo { border-radius: 210px 210px 5px 5px; overflow: visible; }
+.hero-photo .photo-image {
+  inset: auto auto 0 50%;
+  width: auto;
+  height: 115%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateX(-50%);
+}
 .hero-photo .photo-grid,
 .hero-photo .photo-copy { display: none; }
 .portrait-photo .photo-grid,
@@ -532,7 +541,7 @@ footer nav { display: flex; justify-content: center; gap: 18px; font-size: 10px;
   .hero-content { width: calc(100% - 32px); min-height: 920px; grid-template-columns: 1fr; align-content: start; padding-top: 130px; }
   .hero-copy { z-index: 3; }
   h1 { max-width: 580px; font-size: 52px; letter-spacing: -3px; }
-  .hero-visual { height: 430px; margin-top: 20px; }
+  .hero-visual { height: 430px; margin-top: 40px; }
   .hero-photo-frame { width: 330px; height: 410px; }
   .floating-tag { display: none; }
   .hero-monogram { right: 8%; }
@@ -566,7 +575,7 @@ footer nav { display: flex; justify-content: center; gap: 18px; font-size: 10px;
   .eyebrow { font-size: 8px; }
   h1 { font-size: 42px; line-height: 1.04; letter-spacing: -2.5px; }
   .hero-lead { font-size: 14px; line-height: 1.65; }
-  .hero-visual { height: 330px; }
+  .hero-visual { height: 330px; margin-top: 40px; }
   .hero-photo-frame { width: 250px; height: 320px; }
   .hero-monogram { width: 58px; height: 58px; }
   .section-heading h2, .sport-heading h2, .social-heading h2, .gallery-heading h2 { font-size: 40px; letter-spacing: -2px; }
