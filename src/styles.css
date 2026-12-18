@@ -388,14 +388,13 @@ h1 em, h2 em { font-family: 'Playfair Display', serif; font-weight: 600; color: 
 .social-heading { display: flex; justify-content: space-between; align-items: flex-end; }
 .social-heading > p { max-width: 330px; color: var(--muted); line-height: 1.75; font-size: 13px; }
 .social-card { height: 430px; margin-top: 50px; display: grid; grid-template-columns: 58% 42%; border: 1px solid var(--line); }
-.social-photo { height: 100%; border-radius: 0; }
+.social-show-media { height: 100%; background: #0b0b0b; }
+.social-show-video { display: block; width: 100%; height: 100%; object-fit: contain; background: #0b0b0b; }
 .social-card-copy { padding: 58px 52px; display: flex; flex-direction: column; justify-content: center; }
 .card-label { color: var(--orange); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
 .social-card-copy h3 { font-size: 28px; margin: 16px 0 14px; }
 .social-card-copy p { color: var(--muted); line-height: 1.75; font-size: 13px; }
 .social-card-copy a { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; font-size: 11px; font-weight: 700; color: var(--blue-dark); }
-.social-photo .photo-grid,
-.social-photo .photo-copy { display: none; }
 .social-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
 .social-action-card { min-height: 250px; display: grid; grid-template-columns: 45% 55%; border: 1px solid var(--line); }
 .social-action-card .social-card-copy { padding: 32px; }
@@ -567,7 +566,7 @@ footer nav { display: flex; justify-content: center; gap: 18px; font-size: 10px;
   .sport-grid { height: 520px; grid-template-columns: 55% 45%; }
   .social-heading { align-items: flex-start; flex-direction: column; gap: 24px; }
   .social-card { height: auto; grid-template-columns: 1fr; }
-  .social-photo { height: 360px; }
+  .social-show-media { height: auto; aspect-ratio: 16 / 9; }
   .social-actions { grid-template-columns: 1fr; }
   .gallery-grid { height: 760px; grid-template-columns: 1fr 1fr; grid-template-rows: 1.2fr 1fr 1fr; }
   .gallery-1 { grid-row: 1 / 3; }
@@ -614,7 +613,6 @@ footer nav { display: flex; justify-content: center; gap: 18px; font-size: 10px;
   .sport-values span:nth-child(even) { border-right: 0; }
   .sport-values span:nth-child(n+3) { border-top: 1px solid var(--line); }
   .social-card-copy { padding: 38px 24px; }
-  .social-photo { height: 300px; }
   .social-action-card { grid-template-columns: 1fr; }
   .social-athletes { grid-template-rows: 150px 1fr; }
   .social-athlete-gallery { min-height: 150px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 150px; }

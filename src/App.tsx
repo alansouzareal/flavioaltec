@@ -297,11 +297,19 @@ function App() {
             </p>
           </div>
           <div className="social-card reveal">
-            <PhotoPlaceholder
-              label="Bruna Karla em show evangélico"
-              image="/acao-show-bruna-karla.png"
-              className="social-photo"
-            />
+            <div className="social-show-media">
+              <video
+                className="social-show-video"
+                controls
+                playsInline
+                preload="metadata"
+                poster="/show-bruna-karla.png"
+                aria-label="Vídeo do show da cantora Bruna Karla"
+              >
+                <source src="/show-da-bruna-karla.mp4" type="video/mp4" />
+                Seu navegador não suporta a reprodução deste vídeo.
+              </video>
+            </div>
             <div className="social-card-copy">
               <span className="card-label">CULTURA E FÉ</span>
               <h3>Show da Bruna Karla</h3>
