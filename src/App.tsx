@@ -204,7 +204,7 @@ function SocialActionPage({ page }: { page: SocialActionPageData }) {
                   controls
                   playsInline
                   preload="metadata"
-                  poster={page.images[0]?.src}
+                  poster="/bruna-karla-apresentacao.png"
                   aria-label={`Vídeo: ${page.title}`}
                 >
                   <source src={page.video} type="video/mp4" />
@@ -419,7 +419,7 @@ function HomePage() {
                 controls
                 playsInline
                 preload="metadata"
-                poster="/show-bruna-karla.png"
+                poster="/bruna-karla-apresentacao.png"
                 aria-label="Vídeo do show da cantora Bruna Karla"
               >
                 <source src="/show-da-bruna-karla.mp4" type="video/mp4" />
