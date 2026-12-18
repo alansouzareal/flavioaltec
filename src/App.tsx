@@ -86,6 +86,13 @@ const gallery: GalleryItem[] = [
   { category: 'Momentos', label: 'Uma trajetória', detail: 'Espaço para fotografia marcante', tone: 'green' },
 ]
 
+const donationPhotos = [
+  { src: '/entrega-cestas-basicas-1.png', alt: 'Equipe entregando cesta básica a moradora da comunidade' },
+  { src: '/entrega-cestas-basicas-2.png', alt: 'Distribuição de cestas básicas pelas ruas da comunidade' },
+  { src: '/entrega-cestas-basicas-3.png', alt: 'Cestas básicas organizadas para distribuição' },
+  { src: '/entrega-cestas-basicas-4.png', alt: 'Equipe reunida durante entrega de cestas básicas' },
+]
+
 function App() {
   const [navOpen, setNavOpen] = useState(false)
   const [lightbox, setLightbox] = useState<(typeof gallery)[number] | null>(null)
@@ -311,10 +318,15 @@ function App() {
               </div>
             </article>
             <article className="social-action-card social-donations reveal">
+              <div className="social-donation-gallery" role="group" aria-label="Fotos das entregas de cestas básicas">
+                {donationPhotos.map(({ src, alt }) => (
+                  <img key={src} src={src} alt={alt} loading="lazy" />
+                ))}
+              </div>
               <div className="social-card-copy">
                 <span className="card-label">SOLIDARIEDADE</span>
                 <h3>Entrega de cestas básicas</h3>
-                <p>Ações de entrega de cestas básicas.</p>
+                <p>Registros das ações de entrega de cestas básicas e apoio às famílias da comunidade.</p>
               </div>
             </article>
           </div>
