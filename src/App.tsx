@@ -99,8 +99,140 @@ const athletePhotos = [
   { src: '/acao-atleta-artes-marciais.png', alt: 'Atletas durante competição de artes marciais' },
 ]
 
-function App() {
+type SocialActionPageData = {
+  path: string
+  category: string
+  title: string
+  description: string
+  images: { src: string; alt: string }[]
+  video?: string
+}
+
+const socialActionPages: SocialActionPageData[] = [
+  {
+    path: '/acoes/show-da-bruna-karla.html',
+    category: 'Cultura e fé',
+    title: 'Show da Bruna Karla',
+    description: 'Show evangélico com a cantora Bruna Karla.',
+    images: [{ src: '/show-bruna-karla.png', alt: 'Público acompanha o show da cantora Bruna Karla' }],
+    video: '/show-da-bruna-karla.mp4',
+  },
+  {
+    path: '/acoes/patrocinio-de-atletas.html',
+    category: 'Incentivo ao esporte',
+    title: 'Patrocínio de atletas',
+    description: 'Apoio a atletas de artes marciais.',
+    images: athletePhotos,
+  },
+  {
+    path: '/acoes/entrega-de-cestas-basicas.html',
+    category: 'Solidariedade',
+    title: 'Entrega de cestas básicas',
+    description: 'Registros das ações de entrega de cestas básicas e apoio às famílias da comunidade.',
+    images: donationPhotos,
+  },
+]
+
+function SiteHeader({ homePrefix = '' }: { homePrefix?: string }) {
   const [navOpen, setNavOpen] = useState(false)
+
+  return (
+    <header className="site-header">
+      <a className="site-brand" href={`${homePrefix}#inicio`} aria-label="Flávio Altec, início" onClick={() => setNavOpen(false)}>
+        <img src="/flavio-altec-logo.png" alt="Flávio Altec" />
+      </a>
+      <button
+        className="site-menu-toggle"
+        type="button"
+        aria-label={navOpen ? 'Fechar menu' : 'Abrir menu'}
+        aria-expanded={navOpen}
+        aria-controls="site-navigation"
+        onClick={() => setNavOpen(!navOpen)}
+      >
+        {navOpen ? <X size={22} /> : <Menu size={22} />}
+      </button>
+      <nav id="site-navigation" className={`site-nav ${navOpen ? 'site-nav-open' : ''}`} aria-label="Navegação principal">
+        {siteNavItems.map(({ label, id }) => (
+          <a href={`${homePrefix}#${id}`} key={id} onClick={() => setNavOpen(false)}>{label}</a>
+        ))}
+      </nav>
+    </header>
+  )
+}
+
+function SiteFooter({ homePrefix = '' }: { homePrefix?: string }) {
+  return (
+    <footer>
+      <div className="footer-brand">
+        <a className="brand footer-logo" href={`${homePrefix}#inicio`} aria-label="Flávio Altec, início">
+          <img src="/flavio-altec-logo.png" alt="Flávio Altec" />
+        </a>
+        <p>Trabalho, família e compromisso com as pessoas.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        {siteNavItems.slice(1).map(({ label, id }) => <a href={`${homePrefix}#${id}`} key={id}>{label}</a>)}
+      </nav>
+      <div className="footer-meta">
+        <a href="https://www.facebook.com/flavioaltec17/" target="_blank" rel="noreferrer" aria-label="Facebook"><span className="footer-social-mark" aria-hidden="true">f</span></a>
+        <a href="https://www.instagram.com/flavioaltec.oficial/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={18} /></a>
+        <span>© {new Date().getFullYear()} Flávio Altec</span>
+      </div>
+    </footer>
+  )
+}
+
+function SocialActionPage({ page }: { page: SocialActionPageData }) {
+  return (
+    <>
+      <SiteHeader homePrefix="/" />
+      <main className="action-page">
+        <section className="action-detail section">
+          <a className="action-back-link" href="/#acoes"><ArrowRight size={16} /> Voltar para Ações Sociais</a>
+          <div className="action-detail-heading">
+            <p className="eyebrow dark"><span /> {page.category}</p>
+            <h1 className="action-detail-title">{page.title}</h1>
+            <p>{page.description}</p>
+          </div>
+          <div className="action-detail-gallery">
+            {page.video && (
+              <figure>
+                <video
+                  className="action-detail-video"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster={page.images[0]?.src}
+                  aria-label={`Vídeo: ${page.title}`}
+                >
+                  <source src={page.video} type="video/mp4" />
+                  Seu navegador não suporta a reprodução deste vídeo.
+                </video>
+                <figcaption>Registro em vídeo do show da cantora Bruna Karla.</figcaption>
+              </figure>
+            )}
+            {page.images.map(({ src, alt }) => (
+              <figure key={src}>
+                <img src={src} alt={alt} loading="lazy" />
+                <figcaption>{alt}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      </main>
+      <SiteFooter homePrefix="/" />
+      <a className="whatsapp-float" href="https://wa.me/5582993896128" target="_blank" rel="noreferrer" aria-label="Contato pelo WhatsApp">
+        <MessageCircle />
+      </a>
+    </>
+  )
+}
+
+function App() {
+  const page = socialActionPages.find(({ path }) => path === window.location.pathname)
+  return page ? <SocialActionPage page={page} /> : <HomePage />
+}
+
+function HomePage() {
   const [lightbox, setLightbox] = useState<(typeof gallery)[number] | null>(null)
   const [formStatus, setFormStatus] = useState('')
 
@@ -125,26 +257,7 @@ function App() {
 
   return (
     <>
-      <header className="site-header">
-        <a className="site-brand" href="#inicio" aria-label="Flávio Altec, início" onClick={() => setNavOpen(false)}>
-          <img src="/flavio-altec-logo.png" alt="Flávio Altec" />
-        </a>
-        <button
-          className="site-menu-toggle"
-          type="button"
-          aria-label={navOpen ? 'Fechar menu' : 'Abrir menu'}
-          aria-expanded={navOpen}
-          aria-controls="site-navigation"
-          onClick={() => setNavOpen(!navOpen)}
-        >
-          {navOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
-        <nav id="site-navigation" className={`site-nav ${navOpen ? 'site-nav-open' : ''}`} aria-label="Navegação principal">
-          {siteNavItems.map(({ label, id }) => (
-            <a href={`#${id}`} key={id} onClick={() => setNavOpen(false)}>{label}</a>
-          ))}
-        </nav>
-      </header>
+      <SiteHeader />
       <main>
         <section id="inicio" className="hero">
           <div className="hero-blueprint" aria-hidden="true" />
@@ -316,6 +429,7 @@ function App() {
               <p>
                 Show evangélico com a cantora Bruna Karla.
               </p>
+              <a href="/acoes/show-da-bruna-karla.html">Ver fotos e vídeo <ArrowRight size={14} /></a>
             </div>
           </div>
           <div className="social-actions">
@@ -329,6 +443,7 @@ function App() {
                 <span className="card-label">INCENTIVO AO ESPORTE</span>
                 <h3>Patrocínio de atletas</h3>
                 <p>Apoio a atletas de artes marciais.</p>
+                <a href="/acoes/patrocinio-de-atletas.html">Ver fotos dos atletas <ArrowRight size={14} /></a>
               </div>
             </article>
             <article className="social-action-card social-donations reveal">
@@ -341,6 +456,7 @@ function App() {
                 <span className="card-label">SOLIDARIEDADE</span>
                 <h3>Entrega de cestas básicas</h3>
                 <p>Registros das ações de entrega de cestas básicas e apoio às famílias da comunidade.</p>
+                <a href="/acoes/entrega-de-cestas-basicas.html">Ver fotos da ação <ArrowRight size={14} /></a>
               </div>
             </article>
           </div>
@@ -416,22 +532,7 @@ function App() {
         </section>
       </main>
 
-      <footer>
-        <div className="footer-brand">
-          <a className="brand footer-logo" href="#inicio" aria-label="Flávio Altec, início">
-            <img src="/flavio-altec-logo.png" alt="Flávio Altec" />
-          </a>
-          <p>Trabalho, família e compromisso com as pessoas.</p>
-        </div>
-        <nav aria-label="Rodapé">
-          {siteNavItems.slice(1).map(({ label, id }) => <a href={`#${id}`} key={id}>{label}</a>)}
-        </nav>
-        <div className="footer-meta">
-          <a href="https://www.facebook.com/flavioaltec17/" target="_blank" rel="noreferrer" aria-label="Facebook"><span className="footer-social-mark" aria-hidden="true">f</span></a>
-          <a href="https://www.instagram.com/flavioaltec.oficial/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={18} /></a>
-          <span>© {new Date().getFullYear()} Flávio Altec</span>
-        </div>
-      </footer>
+      <SiteFooter />
 
       <a className="whatsapp-float" href="https://wa.me/5582993896128" target="_blank" rel="noreferrer" aria-label="Contato pelo WhatsApp">
         <MessageCircle />
